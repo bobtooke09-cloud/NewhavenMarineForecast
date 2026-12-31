@@ -1,28 +1,239 @@
-name: Test Met Office Tides
-
-on:
-  workflow_dispatch:
-
-jobs:
-  test-tides:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Run tide test
-        run: python apitest.py
-
-      - name: Upload diagnostic report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: tide-test-results
-          path: tide_probe_report.json
-          if-no-files-found: ignore
+{
+  "purpose": "DIAGNOSTIC ONLY - not a validated seven-day forecast",
+  "generated_utc": "2026-12-31T16:42:17.411503+00:00",
+  "source": "https://weather.metoffice.gov.uk/forecast/u100chk9u",
+  "distinct_tide_tables": 1,
+  "date_specific_tides_verified": false,
+  "note": "The #?date= fragment used by the Met Office UI never reaches the server. A ?date= query may also be ignored. Do not publish tide events as belonging to the requested date unless verified.",
+  "days": [
+    {
+      "requested_date": "2026-12-31",
+      "html_sha256": "063e429014aaf3ca6916008d54f86809d088f75b68f29db7cda8951cbea8b5ba",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about 
+the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2026-12-31"
+    },
+    {
+      "requested_date": "2027-01-01",
+      "html_sha256": "01b36e085aef8ad2ff58cadb616e4386af9850170adda9101e306b4c1036aae6",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal 
+advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-01"
+    },
+    {
+      "requested_date": "2027-01-02",
+      "html_sha256": "7f5765f732cb2991dd2efd49fc76015f7423ff34e87623eb2e2d20790124e6c2",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature 
+map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-02"
+    },
+    {
+      "requested_date": "2027-01-03",
+      "html_sha256": "7f5765f732cb2991dd2efd49fc76015f7423ff34e87623eb2e2d20790124e6c2",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-03"
+    },
+    {
+      "requested_date": "2027-01-04",
+      "html_sha256": "d6d710bde7781547fcb43099ec46362734eb4678442abb24f4f067600a731fdf",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 
+metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-04"
+    },
+    {
+      "requested_date": "2027-01-05",
+      "html_sha256": "a9be4c74cb258ac1991e71871a9325b42dac116fa9871340212d19097b79d5a3",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-05"
+    },
+    {
+      "requested_date": "2027-01-06",
+      "html_sha256": "a9be4c74cb258ac1991e71871a9325b42dac116fa9871340212d19097b79d5a3",
+      "html_length": 1172620,
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "tide_section_preview": "\nhigh tide\n4:22am\n6.1 metres\nlow tide\n10:47am\n1.7 metres\nhigh tide\n4:45pm\n5.6 metres\nlow tide\n11:12pm\n1.7 metres\n",
+      "weather_table_present": true,
+      "wave_section_present": true,
+      "weather_text_preview": "Newhaven - West Quay (Beach) (East Sussex) 
+weather - Met Office\nSkip to main content\nWeather & climate\nResearch programmes\nServices\nAbout us\nCareers\nMenu\nSearch site\nSearch\nBack\nWeather & climate\nEverything you need to know about the forecast, and making the most of the weather.\nFind a forecast\nWarnings & advice\nWarnings & advice\nUK weather warnings\nUK Storm Centre\nSeasonal advice\nMaps & charts\nMaps & charts\nUK forecast\nUK weather map\nCloud cover map\nPrecipitation map\nLightning map\nRainfall map\nTemperature map\nWind map\nWind gust map\nSurface pressure charts\nAll countries\nClimate\nClimate\nClimate",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u?date=2027-01-06"
+    }
+  ]
+}
