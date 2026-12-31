@@ -1,4 +1,4 @@
-"""Newhaven Met Office seven-day diagnostic. Requires playwright Chromium."""
+"""Newhaven Met Office daily summaries: diagnostic only, no publication."""
 import asyncio,json,re,sys
 from datetime import datetime,timedelta
 from pathlib import Path
@@ -12,25 +12,29 @@ def number(text,label,unit=''):
 def date_header(text,day):
  d=datetime.fromisoformat(day)
  label=d.strftime('%A')+' '+str(d.day)+' '+d.strftime('%B')
- # The site uses 'Today' for the current date.
- if d.date()==datetime.now(ZoneInfo('Europe/London')).date(): label='Today'
+ if d.date()==datetime.now(ZoneInfo('Europe/London')).date():label='Today'
  return re.search(r'(?im)^\s*'+re.escape(label)+r'\s*\n\s*\|\s*\n\s*Newhaven\s*-\s*West Quay',text)
 def weather(text,day):
+ """Read an arbitrary weather phrase following the hero temperature."""
  weekday=datetime.fromisoformat(day).strftime('%A')
  lines=[x.strip() for x in text.split('Hourly forecast',1)[0].splitlines() if x.strip()]
- starts=[i for i,x in enumerate(lines) if x.lower() in (weekday.lower(),'today')]
- for i in starts:
-  temp=None;condition=None
-  for line in lines[i+1:i+15]:
-   m=re.fullmatch(r'(-?\d+(?:\.\d+)?)\s*°\s*C?',line)
-   if m and temp is None:temp=float(m.group(1))
-   if re.search(r'(?i)\b(sunny|clear|cloudy|overcast|rain|showers|drizzle|snow|sleet|fog|mist|thunder|sunshine|bright|hazy)\b',line) and not re.search(r'(?i)degrees celsius|forecast|chance of|\d+%',line):condition=line
-   if temp is not None and condition:return {'day':weekday,'temperature_c':temp,'condition':condition}
+ today=day==datetime.now(ZoneInfo('Europe/London')).date().isoformat()
+ anchors=['NEXT HOUR'] if today else [weekday]
+ for i,line in enumerate(lines):
+  if line.casefold() not in [a.casefold() for a in anchors]:continue
+  section=lines[i+1:i+9]
+  for j,entry in enumerate(section):
+   m=re.fullmatch(r'(-?\d+(?:\.\d+)?)\s*°\s*C?',entry)
+   if not m:continue
+   for candidate in section[j+1:j+5]:
+    # Accessibility strings are often inserted between temperature and description.
+    if re.search(r'(?i)degrees? celsius|maximum|minimum|temperature|feels like|gust|\d+\s*%|^\d+°',candidate):continue
+    if re.fullmatch(r'[A-Za-z][A-Za-z ,/\-]{1,90}',candidate):
+     return {'day':weekday,'temperature_c':float(m.group(1)),'condition':candidate,'basis':'next_hour' if today else 'daily_hero'}
  return {'day':weekday,'temperature_c':None,'condition':None,'diagnostic_hero_tail':lines[-100:]}
 def parse(text,day):
  header=date_header(text,day)
- if not header:raise ValueError('Requested date heading not present above summary')
- # Extract only the summary following the verified date heading.
+ if not header:raise ValueError('Requested date header missing')
  block=text[header.end():]
  stop=re.search(r'(?m)^\s*(?:Forecast filters \(\d+\)|Time and weather)\s*$',block)
  if stop:block=block[:stop.start()]
@@ -48,7 +52,7 @@ def parse(text,day):
  if chance is None:
   m=re.search(r'(?i)\b(?:rain|showers|drizzle|snow|sleet)\s*(<\s*\d+|\d+(?:\.\d+)?)\s*%',rain)
   if m:
-   value=m.group(1).replace(' ','');chance={'less_than_percent':float(value[1:])} if value.startswith('<') else float(value)
+   v=m.group(1).replace(' ','');chance={'less_than_percent':float(v[1:])} if v.startswith('<') else float(v)
  times=re.findall(r'\b\d{2}:\d{2}\b',panels['Sunrise and sunset'])
  updated=re.search(r'Updated:\s*([^\n]+)',text)
  result={'date':day,'url':f'{BASE}#?date={day}','verified_date_header':header.group(0).strip(),'daily_weather':weather(text[:header.start()],day),'updated_text':updated.group(1) if updated else None,'tides':tides,'wave_high_m':number(panels['Sea'],'HIGHEST WAVE','m'),'wave_low_m':number(panels['Sea'],'LOWEST WAVE','m'),'wind_gust_max_mph':number(panels['Wind'],'DAILY HIGHEST GUST','mph'),'feels_like_c':{'high':number(panels['Feels like'],'DAILY HIGH','°C'),'low':number(panels['Feels like'],'DAILY LOW','°C')},'rain_chance_percent':chance,'humidity_percent':{'high':number(panels['Humidity'],'DAILY HIGH','%'),'low':number(panels['Humidity'],'DAILY LOW','%')},'sunrise':times[0] if times else None,'sunset':times[1] if len(times)>1 else None,'panels_raw':panels}
@@ -68,13 +72,12 @@ async def main():
    day=(today+timedelta(days=offset)).isoformat();url=f'{BASE}#?date={day}';page=await context.new_page()
    try:
     await page.goto(url,wait_until='domcontentloaded',timeout=60000)
-    # Poll for the requested DATE next to the summary, not merely any tides.
     for attempt in range(45):
      text=await page.locator('body').inner_text()
      h=date_header(text,day)
      if h and re.search(r'(?m)^\s*Tides\s*$',text[h.end():]) and re.search(r'(?m)^\s*Sea\s*$',text[h.end():]):break
      await page.wait_for_timeout(1000)
-    else:raise TimeoutError('Requested date never appeared in summary heading')
+    else:raise TimeoutError('Requested date never appeared in summary')
     await page.wait_for_timeout(1000)
     item=parse(await page.locator('body').inner_text(),day)
    except Exception as e:item={'date':day,'url':url,'validation_errors':[f'{type(e).__name__}: {e}']}
