@@ -362,7 +362,9 @@ const RAMP_MIN_HEIGHT = 2.2;
 const RAMP_OPEN_HOUR = 9;
 const RAMP_CLOSE_HOUR = 17;
 
-const DANGER_WAVE_HEIGHT = 1.8;
+// Independent danger thresholds
+const DANGER_ALL_DAY_WAVE = 1.5;
+const DANGER_MAX_WAVE = 2.0;
 const DANGER_WIND_GUST = 40;
 
 /* FORMATTING */
@@ -671,20 +673,20 @@ function render() {
         }[state];
 
         /* DANGER OVERRIDE */
-const dangerous =
+
+    const dangerous =
     (
-        valid &&
-        low >= limit
+        typeof low === 'number' &&
+        low > DANGER_ALL_DAY_WAVE
     ) ||
     (
         typeof high === 'number' &&
-        high > DANGER_WAVE_HEIGHT
+        high > DANGER_MAX_WAVE
     ) ||
     (
         typeof gust === 'number' &&
         gust > DANGER_WIND_GUST
     );
-
 
         const displayState=
             dangerous?'dangerous':state;
