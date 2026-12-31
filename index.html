@@ -28,7 +28,7 @@ const under=pts.filter(x=>x.height<limit).map(x=>x.time).join(', ');
 output+=`<article class="${state}"><h2>${dateLabel}</h2><p class="status">${state==='green'?'🟢':state==='amber'?'🟠':state==='red'?'🔴':'⚪'} ${stateName}</p>
 <div class="metric">Daytime wave range<b>${fmt(low,' m')} to ${fmt(high,' m')}</b></div>
 <div class="metric">Conditions<b class="condition"><span class="condition-icon" aria-hidden="true">${icons[code]||'🌡️'}</span><span>${names[code]||'Variable'}</span></b></div>
-<div class="metric">Min / max temperature<b>${fmt(d.temperature_2m_min?.[j],'°C',0)} / ${fmt(d.temperature_2m_max?.[j],'°C',0)}</b></div>
+<div class="metric">Max / min temperature<b>${fmt(d.temperature_2m_max?.[j],'°C',0)} / ${fmt(d.temperature_2m_min?.[j],'°C',0)}</b></div>
 <div class="metric">Wind / gust max<b>${fmt(d.wind_speed_10m_max?.[j],' mph',0)} / ${fmt(d.wind_gusts_10m_max?.[j],' mph',0)}</b></div>
 <div class="metric">Rain probability<b>${fmt(d.precipitation_probability_max?.[j],'%',0)}</b></div>
 <div class="metric">Hours below limit<b>${under||'None'}</b></div>
