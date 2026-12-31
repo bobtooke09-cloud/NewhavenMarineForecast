@@ -26,6 +26,28 @@ def number_after(text, label, unit=''):
     match = re.search(re.escape(label) + r'\s*(-?\d+(?:\.\d+)?)\s*' + re.escape(unit), text, re.I)
     return float(match.group(1)) if match else None
 
+def get_daily_weather(text, day):
+    """Read the large day / temperature / condition hero, not weekly tiles."""
+    weekday=datetime.fromisoformat(day).strftime('%A')
+    prefix=text.split('Hourly forecast',1)[0]
+    pattern=(r'(?im)^\s*'+re.escape(weekday)+r'\s*$\s*'
+             r'(-?\d+(?:\.\d+)?)\s*°\s*C?\s*\n\s*'
+             r'([^\n]{2,65})')
+    m=re.search(pattern,prefix)
+    if not m:
+        return {'day':weekday,'temperature_c':None,'condition':None}
+    return {'day':weekday,'temperature_c':float(m.group(1)),
+            'condition':m.group(2).strip()}
+
+def rain_probability(text):
+    explicit=number_after(text,'CHANCE OF RAIN','%')
+    if explicit is not None: return explicit
+    m=re.search(r'(?i)\b(?:rain|showers|drizzle|snow|sleet)\s*(<\s*\d+|\d+(?:\.\d+)?)\s*%',text)
+    if m:
+        value=m.group(1).replace(' ','')
+        return {'less_than_percent':float(value[1:])} if value.startswith('<') else float(value)
+    return None
+
 def parse(day, panels, heading, updated):
     tides = tide_events(panels.get('Tides', ''))
     sea = panels.get('Sea', '')
@@ -38,13 +60,13 @@ def parse(day, panels, heading, updated):
         return {'high': number_after(text, 'DAILY HIGH', unit), 'low': number_after(text, 'DAILY LOW', unit)}
     sunrise = re.findall(r'\b\d{2}:\d{2}\b', panels.get('Sunrise and sunset', ''))
     result = {
-        'date': day, 'url': f'{BASE}#?date={day}', 'daily_heading': heading,
+        'date': day, 'url': f'{BASE}#?date={day}', 'daily_weather': heading,
         'updated_text': updated, 'tides': tides,
         'wave_high_m': number_after(sea, 'HIGHEST WAVE', 'm'),
         'wave_low_m': number_after(sea, 'LOWEST WAVE', 'm'),
         'wind_gust_max_mph': number_after(wind, 'DAILY HIGHEST GUST', 'mph'),
         'feels_like_c': highlow(feels, '°C'),
-        'rain_chance_percent': number_after(rain, 'CHANCE OF RAIN', '%'),
+        'rain_chance_percent': rain_probability(rain),
         'humidity_percent': highlow(humidity, '%'),
         'uv': parse_panel(panels.get('UV', '')),
         'visibility': parse_panel(visibility),
@@ -57,6 +79,7 @@ def parse(day, panels, heading, updated):
     if len(tides) < 3: errors.append('Fewer than 3 tide events')
     if result['wave_high_m'] is None or result['wave_low_m'] is None: errors.append('Missing wave range')
     if result['wind_gust_max_mph'] is None: errors.append('Missing wind gust')
+    if heading['temperature_c'] is None or heading['condition'] is None: errors.append('Missing daily weather heading')
     result['validation_errors']=errors
     return result
 
@@ -107,8 +130,7 @@ async def main():
                     panels[name]=parse_panel(block[match.end():end])
                 updated_match=re.search(r'Updated:\s*([^\n]+)', text)
                 # Heading at top of page, not the repeating weekly strip.
-                top=text[:start]
-                weather_heading=top[-500:]
+                weather_heading=get_daily_weather(text[:start],day)
                 item=parse(day,panels,weather_heading,updated_match.group(1) if updated_match else None)
                 print(day, 'tides',len(item['tides']), 'waves',item['wave_low_m'],item['wave_high_m'], 'errors',item['validation_errors'],flush=True)
             except Exception as exc:
