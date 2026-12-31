@@ -1,0 +1,28 @@
+name: Test Met Office Tides
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-tides:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run tide test
+        run: python apitest.py
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tide-test-results
+          path: tide_probe_report.json
+          if-no-files-found: ignore
