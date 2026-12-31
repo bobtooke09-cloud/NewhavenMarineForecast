@@ -23,9 +23,11 @@ const low=pts.length?Math.min(...pts.map(x=>x.height)):null,high=pts.length?Math
 const state=pts.length<8?'unknown':high<limit?'green':low<limit?'amber':'red';
 const stateName={green:'Below limit',amber:'Partly below limit',red:'Above limit',unknown:'Insufficient wave data'}[state];
 const tides=[];for(let i=1;i<mt.length-1;i++){if(!mt[i].startsWith(day)||![sea[i-1],sea[i],sea[i+1]].every(x=>typeof x==='number'))continue;const highTide=sea[i]>sea[i-1]&&sea[i]>=sea[i+1],lowTide=sea[i]<sea[i-1]&&sea[i]<=sea[i+1];if(highTide||lowTide)tides.push(`${highTide?'High':'Low'} ${mt[i].slice(11,16)}: ${fmt(sea[i],' m',2)}`);}
+const highTides = tides.filter(t => t.startsWith('High'));
 const code=d.weather_code?.[j];const dateLabel=new Date(day+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const under=pts.filter(x=>x.height<limit).map(x=>x.time).join(', ');
-output+=`<article class="${state}"><h2>${dateLabel}</h2><p class="status">${state==='green'?'🟢':state==='amber'?'🟠':state==='red'?'🔴':'⚪'} ${stateName}</p>
+output+=`<article class="${state}"><h2>${dateLabel}</h2><div class="high-tides">${highTides.length ? highTides.map(t => `<div>📏 ${t}</div>`).join('') : '<div>📏 High tides unavailable</div>'}</div>
+
 <div class="metric">Daytime wave range<b>${fmt(low,' m')} to ${fmt(high,' m')}</b></div>
 <div class="metric">Conditions<b class="condition"><span class="condition-icon" aria-hidden="true">${icons[code]||'🌡️'}</span><span>${names[code]||'Variable'}</span></b></div>
 <div class="metric">Max / min temperature<b>${fmt(d.temperature_2m_max?.[j],'°C',0)} / ${fmt(d.temperature_2m_min?.[j],'°C',0)}</b></div>
