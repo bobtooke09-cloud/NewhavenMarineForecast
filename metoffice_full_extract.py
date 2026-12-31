@@ -82,16 +82,17 @@ async def main():
                 await page.wait_for_timeout(1800)
                 # Use visible DOM text only, bounded by the date-specific summary header.
                 text=await page.locator('body').inner_text()
-                selected=datetime.fromisoformat(day).strftime('%a %-d %b')
-                header_matches=list(re.finditer(re.escape(selected)+r'\s*\|\s*Newhaven\s*-\s*West Quay', text, re.I))
-                if not header_matches:
-                    raise ValueError(f'Selected daily-summary header {selected!r} not found')
-                # The first matching date-specific header precedes the daily summary cards.
-                start=header_matches[0].end()
+                # Locate the daily summary by its Tides/Sea/Wind sequence,
+                # not by a brittle date-heading string (which varies in the UI).
+                match=re.search(r'(?m)^\s*Tides\s*$', text)
+                if not match:
+                    raise ValueError('Daily Tides panel not found; body excerpt: '+repr(text[-1800:]))
+                start=match.start()
                 block=text[start:]
-                # Stop at the end of summary; detailed forecast has another date header.
-                next_header=re.search(re.escape(selected)+r'\s*\|\s*Newhaven\s*-\s*West Quay', block, re.I)
-                if next_header: block=block[:next_header.start()]
+                # The detailed forecast starts at a second section; only parse
+                # the first occurrence of each named daily summary panel.
+                detail=re.search(r'(?m)^\s*(?:Forecast filters \(\d+\)|Time and weather)\s*$',block)
+                if detail: block=block[:detail.start()]
                 panels={}
                 for i,name in enumerate(HEADINGS):
                     # Exact heading on its own line, avoiding inline mentions.
