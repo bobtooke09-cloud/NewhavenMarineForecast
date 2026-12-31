@@ -1,0 +1,432 @@
+{
+  "purpose": "Diagnostic candidate, not published forecast",
+  "generated_utc": "2026-12-31T21:25:10.847191+00:00",
+  "source": "https://weather.metoffice.gov.uk/forecast/u100chk9u",
+  "days": [
+    {
+      "date": "2026-12-31",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2026-12-31",
+      "verified_date_header": "Today\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Thursday",
+        "temperature_c": 5.0,
+        "condition": "Clear",
+        "basis": "next_hour"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "high",
+          "time": "4:22am",
+          "height_m_cd": 6.1
+        },
+        {
+          "type": "low",
+          "time": "10:47am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "4:45pm",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "11:12pm",
+          "height_m_cd": 1.7
+        }
+      ],
+      "wave_high_m": 1.7,
+      "wave_low_m": 1.6,
+      "wind_gust_max_mph": 35.0,
+      "feels_like_c": {
+        "high": -1.0,
+        "low": -1.0
+      },
+      "rain_chance_percent": {
+        "less_than_percent": 5.0
+      },
+      "humidity_percent": {
+        "high": 73.0,
+        "low": 70.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:03",
+      "panels_raw": {
+        "Tides": "HIGH TIDE\n\n4:22am\n\n6.1 metres\n\nLOW TIDE\n\n10:47am\n\n1.7 metres\n\nHIGH TIDE\n\n4:45pm\n\n5.6 metres\n\nLOW TIDE\n\n11:12pm\n\n1.7 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n1.7m\n\nLOWEST WAVE\n\n1.6m\n\nLarge, powerful waves. Only experts should take part in water activities.",
+        "Wind": "DAILY HIGHEST GUST\n\n35mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n-1°C\nMaximum feels like temperature: -1 degrees Celsius;\n\nDAILY LOW\n\n-1°C\nMinimum feels like temperature: -1 degrees Celsius;",
+        "Next rain": "Rain <5%",
+        "Humidity": "DAILY HIGH\n\n73%\n\nDAILY LOW\n\n70%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n15km\n\nGood\n\nDAILY LOW\n\n15km\n\nGood",
+        "Sunrise and sunset": "08:02\n16:03",
+        "Air pollution": "DAILY LEVEL\n\nLow\n\nEnjoy your usual outdoor activities.\n\nPollution forecast and air quality from Defra - GOV.UK\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nToday\n|\nNewhaven - West Quay (Beach)"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-01",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-01",
+      "verified_date_header": "Friday 1 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Friday",
+        "temperature_c": 9.0,
+        "condition": "Light rain",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "high",
+          "time": "5:20am",
+          "height_m_cd": 5.8
+        },
+        {
+          "type": "low",
+          "time": "11:51am",
+          "height_m_cd": 1.9
+        },
+        {
+          "type": "high",
+          "time": "5:51pm",
+          "height_m_cd": 5.3
+        }
+      ],
+      "wave_high_m": 2.4,
+      "wave_low_m": 1.1,
+      "wind_gust_max_mph": 43.0,
+      "feels_like_c": {
+        "high": 4.0,
+        "low": -3.0
+      },
+      "rain_chance_percent": 80.0,
+      "humidity_percent": {
+        "high": 86.0,
+        "low": 65.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:04",
+      "panels_raw": {
+        "Tides": "HIGH TIDE\n\n5:20am\n\n5.8 metres\n\nLOW TIDE\n\n11:51am\n\n1.9 metres\n\nHIGH TIDE\n\n5:51pm\n\n5.3 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n2.4m\n\nLOWEST WAVE\n\n1.1m\n\nVery large, powerful waves. Very high likelihood of injury in or near the sea.",
+        "Wind": "DAILY HIGHEST GUST\n\n43mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n4°C\nMaximum feels like temperature: 4 degrees Celsius;\n\nDAILY LOW\n\n-3°C\nMinimum feels like temperature: -3 degrees Celsius;",
+        "Next rain": "CHANCE OF RAIN\n\n80%\n\nHeavy rain ≥95% at 6am",
+        "Humidity": "DAILY HIGH\n\n86%\n\nDAILY LOW\n\n65%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n16km\n\nGood\n\nDAILY LOW\n\n3.1km\n\nPoor",
+        "Sunrise and sunset": "08:02\n16:04",
+        "Air pollution": "DAILY LEVEL\n\nLow\n\nEnjoy your usual outdoor activities.\n\nPollution forecast and air quality from Defra - GOV.UK\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nFriday 1 January\n|\nNewhaven - West Quay (Beach)"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-02",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-02",
+      "verified_date_header": "Saturday 2 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Saturday",
+        "temperature_c": 6.0,
+        "condition": "Sunny",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "low",
+          "time": "12:16am",
+          "height_m_cd": 2.0
+        },
+        {
+          "type": "high",
+          "time": "6:26am",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "12:59pm",
+          "height_m_cd": 2.0
+        },
+        {
+          "type": "high",
+          "time": "7:01pm",
+          "height_m_cd": 5.2
+        }
+      ],
+      "wave_high_m": 1.1,
+      "wave_low_m": 0.7,
+      "wind_gust_max_mph": 25.0,
+      "feels_like_c": {
+        "high": 1.0,
+        "low": -3.0
+      },
+      "rain_chance_percent": 20.0,
+      "humidity_percent": {
+        "high": 83.0,
+        "low": 73.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:05",
+      "panels_raw": {
+        "Tides": "LOW TIDE\n\n12:16am\n\n2.0 metres\n\nHIGH TIDE\n\n6:26am\n\n5.6 metres\n\nLOW TIDE\n\n12:59pm\n\n2.0 metres\n\nHIGH TIDE\n\n7:01pm\n\n5.2 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n1.1m\n\nLOWEST WAVE\n\n0.7m\n\nUse caution in the sea. Waves can be bigger or stronger than you expect. Strong rips likely. Unsafe for novice surfers. Other water activities not recommended.",
+        "Wind": "DAILY HIGHEST GUST\n\n25mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n1°C\nMaximum feels like temperature: 1 degrees Celsius;\n\nDAILY LOW\n\n-3°C\nMinimum feels like temperature: -3 degrees Celsius;",
+        "Next rain": "Rain 20% at 2pm",
+        "Humidity": "DAILY HIGH\n\n83%\n\nDAILY LOW\n\n73%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n20km\n\nGood\n\nDAILY LOW\n\n15km\n\nGood",
+        "Sunrise and sunset": "08:02\n16:05",
+        "Air pollution": "DAILY LEVEL\n\nLow\n\nEnjoy your usual outdoor activities.\n\nPollution forecast and air quality from Defra - GOV.UK\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nSaturday 2 January\n|\nNewhaven - West Quay (Beach)"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-03",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-03",
+      "verified_date_header": "Sunday 3 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Sunday",
+        "temperature_c": 6.0,
+        "condition": "Sunny",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "low",
+          "time": "1:25am",
+          "height_m_cd": 2.1
+        },
+        {
+          "type": "high",
+          "time": "7:31am",
+          "height_m_cd": 5.5
+        },
+        {
+          "type": "low",
+          "time": "2:06pm",
+          "height_m_cd": 2.0
+        },
+        {
+          "type": "high",
+          "time": "8:07pm",
+          "height_m_cd": 5.3
+        }
+      ],
+      "wave_high_m": 0.9,
+      "wave_low_m": 0.4,
+      "wind_gust_max_mph": 22.0,
+      "feels_like_c": {
+        "high": 2.0,
+        "low": -4.0
+      },
+      "rain_chance_percent": 40.0,
+      "humidity_percent": {
+        "high": 82.0,
+        "low": 66.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:07",
+      "panels_raw": {
+        "Tides": "LOW TIDE\n\n1:25am\n\n2.1 metres\n\nHIGH TIDE\n\n7:31am\n\n5.5 metres\n\nLOW TIDE\n\n2:06pm\n\n2.0 metres\n\nHIGH TIDE\n\n8:07pm\n\n5.3 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n0.9m\n\nLOWEST WAVE\n\n0.4m\n\nUse caution in the sea. Waves can be bigger or stronger than you expect. Strong rips likely. Unsafe for novice surfers. Other water activities not recommended.",
+        "Wind": "DAILY HIGHEST GUST\n\n22mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n2°C\nMaximum feels like temperature: 2 degrees Celsius;\n\nDAILY LOW\n\n-4°C\nMinimum feels like temperature: -4 degrees Celsius;",
+        "Next rain": "CHANCE OF RAIN\n\n40%\n\nRain 40% at 6pm",
+        "Humidity": "DAILY HIGH\n\n82%\n\nDAILY LOW\n\n66%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n18km\n\nGood\n\nDAILY LOW\n\n9.3km\n\nModerate",
+        "Sunrise and sunset": "08:02\n16:07",
+        "Air pollution": "DAILY LEVEL\n\nLow\n\nEnjoy your usual outdoor activities.\n\nPollution forecast and air quality from Defra - GOV.UK\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nSunday 3 January\n|\nNewhaven - West Quay (Beach)"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-04",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-04",
+      "verified_date_header": "Monday 4 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Monday",
+        "temperature_c": 6.0,
+        "condition": "Sunny",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "low",
+          "time": "2:32am",
+          "height_m_cd": 2.0
+        },
+        {
+          "type": "high",
+          "time": "8:31am",
+          "height_m_cd": 5.6
+        },
+        {
+          "type": "low",
+          "time": "3:05pm",
+          "height_m_cd": 1.8
+        },
+        {
+          "type": "high",
+          "time": "9:05pm",
+          "height_m_cd": 5.5
+        }
+      ],
+      "wave_high_m": 0.7,
+      "wave_low_m": 0.3,
+      "wind_gust_max_mph": 21.0,
+      "feels_like_c": {
+        "high": 5.0,
+        "low": -4.0
+      },
+      "rain_chance_percent": 20.0,
+      "humidity_percent": {
+        "high": 84.0,
+        "low": 75.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:08",
+      "panels_raw": {
+        "Tides": "LOW TIDE\n\n2:32am\n\n2.0 metres\n\nHIGH TIDE\n\n8:31am\n\n5.6 metres\n\nLOW TIDE\n\n3:05pm\n\n1.8 metres\n\nHIGH TIDE\n\n9:05pm\n\n5.5 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n0.7m\n\nLOWEST WAVE\n\n0.3m\n\nUse caution in the sea. Waves can be bigger or stronger than you expect. Strong rips likely. Unsafe for novice surfers. Other water activities not recommended.",
+        "Wind": "DAILY HIGHEST GUST\n\n21mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n5°C\nMaximum feels like temperature: 5 degrees Celsius;\n\nDAILY LOW\n\n-4°C\nMinimum feels like temperature: -4 degrees Celsius;",
+        "Next rain": "Rain 20% at 11pm",
+        "Humidity": "DAILY HIGH\n\n84%\n\nDAILY LOW\n\n75%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n18km\n\nGood\n\nDAILY LOW\n\n7.0km\n\nModerate",
+        "Sunrise and sunset": "08:02\n16:08",
+        "Air pollution": "DAILY LEVEL\n\nLow\n\nEnjoy your usual outdoor activities.\n\nPollution forecast and air quality from Defra - GOV.UK\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nMonday 4 January\n|\nNewhaven - West Quay (Beach)"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-05",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-05",
+      "verified_date_header": "Tuesday 5 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Tuesday",
+        "temperature_c": 11.0,
+        "condition": "Overcast",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "low",
+          "time": "3:28am",
+          "height_m_cd": 1.9
+        },
+        {
+          "type": "high",
+          "time": "9:24am",
+          "height_m_cd": 5.8
+        },
+        {
+          "type": "low",
+          "time": "3:55pm",
+          "height_m_cd": 1.6
+        },
+        {
+          "type": "high",
+          "time": "9:55pm",
+          "height_m_cd": 5.8
+        }
+      ],
+      "wave_high_m": 2.2,
+      "wave_low_m": 0.3,
+      "wind_gust_max_mph": 33.0,
+      "feels_like_c": {
+        "high": 8.0,
+        "low": 4.0
+      },
+      "rain_chance_percent": 30.0,
+      "humidity_percent": {
+        "high": 92.0,
+        "low": 70.0
+      },
+      "sunrise": "08:02",
+      "sunset": "16:09",
+      "panels_raw": {
+        "Tides": "LOW TIDE\n\n3:28am\n\n1.9 metres\n\nHIGH TIDE\n\n9:24am\n\n5.8 metres\n\nLOW TIDE\n\n3:55pm\n\n1.6 metres\n\nHIGH TIDE\n\n9:55pm\n\n5.8 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n2.2m\n\nLOWEST WAVE\n\n0.3m\n\nVery large, powerful waves. Very high likelihood of injury in or near the sea.",
+        "Wind": "DAILY HIGHEST GUST\n\n33mph\n\nStrong winds may blow you off course or affect your balance.",
+        "Feels like": "DAILY HIGH\n\n8°C\nMaximum feels like temperature: 8 degrees Celsius;\n\nDAILY LOW\n\n4°C\nMinimum feels like temperature: 4 degrees Celsius;",
+        "Next rain": "CHANCE OF RAIN\n\n30%\n\nRain 30% at 10am",
+        "Humidity": "DAILY HIGH\n\n92%\n\nDAILY LOW\n\n70%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n8.7km\n\nModerate\n\nDAILY LOW\n\n5.1km\n\nModerate",
+        "Sunrise and sunset": "08:02\n16:09",
+        "Air pollution": "No air pollution data\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nTuesday 5 January\n|\nNewhaven - West Quay (Beach)\n \nForecasts are more certain closer to the date\nLearn about forecasts"
+      },
+      "validation_errors": []
+    },
+    {
+      "date": "2027-01-06",
+      "url": "https://weather.metoffice.gov.uk/forecast/u100chk9u#?date=2027-01-06",
+      "verified_date_header": "Wednesday 6 January\n|\nNewhaven - West Quay",
+      "daily_weather": {
+        "day": "Wednesday",
+        "temperature_c": 12.0,
+        "condition": "Overcast",
+        "basis": "daily_hero"
+      },
+      "updated_text": "8:02pm on 31 December 2026",
+      "tides": [
+        {
+          "type": "low",
+          "time": "4:15am",
+          "height_m_cd": 1.7
+        },
+        {
+          "type": "high",
+          "time": "10:10am",
+          "height_m_cd": 6.0
+        },
+        {
+          "type": "low",
+          "time": "4:36pm",
+          "height_m_cd": 1.5
+        },
+        {
+          "type": "high",
+          "time": "10:38pm",
+          "height_m_cd": 6.0
+        }
+      ],
+      "wave_high_m": 0.9,
+      "wave_low_m": 0.9,
+      "wind_gust_max_mph": 28.0,
+      "feels_like_c": {
+        "high": 9.0,
+        "low": 7.0
+      },
+      "rain_chance_percent": 30.0,
+      "humidity_percent": {
+        "high": 92.0,
+        "low": 90.0
+      },
+      "sunrise": "08:01",
+      "sunset": "16:10",
+      "panels_raw": {
+        "Tides": "LOW TIDE\n\n4:15am\n\n1.7 metres\n\nHIGH TIDE\n\n10:10am\n\n6.0 metres\n\nLOW TIDE\n\n4:36pm\n\n1.5 metres\n\nHIGH TIDE\n\n10:38pm\n\n6.0 metres\n\nTide information is from Newhaven tidal station 0.7 miles away. Times here may vary slightly.",
+        "Sea": "HIGHEST WAVE\n\n0.9m\n\nLOWEST WAVE\n\n0.9m\n\nUse caution in the sea. Waves can be bigger or stronger than you expect, strong rips likely. Unsafe for novice water users.",
+        "Wind": "DAILY HIGHEST GUST\n\n28mph\n\nThe wind may affect your control of direction.",
+        "Feels like": "DAILY HIGH\n\n9°C\nMaximum feels like temperature: 9 degrees Celsius;\n\nDAILY LOW\n\n7°C\nMinimum feels like temperature: 7 degrees Celsius;",
+        "Next rain": "CHANCE OF RAIN\n\n30%\n\nLight rain 40% at 6am",
+        "Humidity": "DAILY HIGH\n\n92%\n\nDAILY LOW\n\n90%",
+        "UV": "DAILY HIGH\n\n1\nLow\n\nYou can safely stay outside. Consider sunscreen in direct sunlight.\n\nUV awareness",
+        "Visibility": "DAILY HIGH\n\n7.0km\n\nModerate\n\nDAILY LOW\n\n4.9km\n\nModerate",
+        "Sunrise and sunset": "08:01\n16:10",
+        "Air pollution": "No air pollution data\n\nUpdated: 8:02pm on 31 December 2026\n\nContains ADMIRALTY® tidal data: © Crown copyright and database right\n\nForecast explained\nLast 3 days weather\nRate forecast accuracy\n \nWednesday 6 January\n|\nNewhaven - West Quay (Beach)\n \nForecasts are more certain closer to the date\nLearn about forecasts"
+      },
+      "validation_errors": []
+    }
+  ],
+  "complete_daily_summaries": true
+}
