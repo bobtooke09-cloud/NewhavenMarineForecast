@@ -31,7 +31,8 @@ output+=`<article class="${state}"><h2>${dateLabel}</h2><p class="status">${stat
 <div class="metric">Min / max temperature<b>${fmt(d.temperature_2m_min?.[j],'°C',0)} / ${fmt(d.temperature_2m_max?.[j],'°C',0)}</b></div>
 <div class="metric">Wind / gust max<b>${fmt(d.wind_speed_10m_max?.[j],' mph',0)} / ${fmt(d.wind_gusts_10m_max?.[j],' mph',0)}</b></div>
 <div class="metric">Rain probability<b>${fmt(d.precipitation_probability_max?.[j],'%',0)}</b></div>
-<p><strong>Hours below limit</strong><br>${under||'None'}</p><div class="tides"><strong>Estimated tides (MSL)</strong><br>${tides.join('<br>')||'Unavailable'}</div></article>`;
+<div class="metric">Hours below limit<b>${under||'None'}</b></div>
+<div class="tides"><strong>Estimated tides (MSL)</strong><br>${tides.join('<br>')||'Unavailable'}</div></article>`;
 }
 $('days').innerHTML=output||'<p>No forecast data available.</p>';
 }
