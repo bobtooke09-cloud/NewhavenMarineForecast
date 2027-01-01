@@ -28,9 +28,25 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
 
-      - name: Extract and validate
-        run: python metoffice_full_extract.py
+      - name: Extract and validate (15-minute retry)
+        shell: bash
+        run: |
+          if python metoffice_full_extract.py; then
+            echo "Forecast extraction successful."
+          else
+            echo "Extraction failed. Waiting 15 minutes..."
+            sleep 900
 
+            echo "Retrying forecast extraction..."
+
+            if python metoffice_full_extract.py; then
+              echo "Retry successful."
+            else
+              echo "Both extraction attempts failed."
+              exit 1
+            fi
+          fi
+          
       - name: Publish validated forecast
         run: |
           python - <<'PY'
