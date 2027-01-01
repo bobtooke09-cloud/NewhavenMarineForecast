@@ -696,15 +696,16 @@ function render() {
         const ramp=rampWindows(
             forecast.days,i
         );
-
-        const rampText=ramp.windows.length
-            ? ramp.windows.map(x=>`
-                <div class="launch-value">
-                    <span>🛥️</span>
-                    <span>${x[0]}–${x[1]}</span>
-                </div>
-              `).join('')
-            : '<div>No estimated window</div>';
+const rampText = !ramp.complete
+    ? '<div>N/A</div>'
+    : ramp.windows.length
+        ? ramp.windows.map(x => `
+            <div class="launch-value">
+                <span>🛥️</span>
+                <span>${x[0]}–${x[1]}</span>
+            </div>
+          `).join('')
+        : '<div>No estimated window</div>';
 
         /* BUILD DAILY PANEL */
 
@@ -728,7 +729,7 @@ ${rampText}
 
 ${ramp.complete
     ? ''
-    : '<div class="small-note">Partial tide coverage</div>'
+    : '<div class="small-note">Insufficient tide data</div>'
 }
 
 </div>
