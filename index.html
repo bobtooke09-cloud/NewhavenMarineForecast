@@ -739,20 +739,6 @@ function render() {
 ${statusHTML}
 </p>
 
-<div class="launch">
-
-<div class="launch-heading">
-Estimated<br>launch / recovery
-</div>
-
-${rampText}
-
-${ramp.complete
-    ? ''
-    : '<div class="small-note">Insufficient tide data</div>'
-}
-
-</div>
 <div class="metric">
 
 <span class="metric-label">
@@ -766,6 +752,17 @@ ${fmt(low,' m')} to ${fmt(high,' m')}
 
 </div>
 
+<div class="launch">
+
+<div class="launch-heading">
+Estimated<br>launch / recovery
+</div>
+
+${rampText}
+
+${ramp.complete
+    ? ''
+    : '<div class="small-note">Insufficient tide data</div>
 
 <div class="high-tides">
 
