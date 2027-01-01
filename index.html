@@ -736,19 +736,22 @@ ${ramp.complete
 <div class="high-tides">
 
 <div class="high-tides-heading">
-High tides (CDL)
+Tide Levels (CDL)
 </div>
 
-${highs.length
-    ? highs.map(t=>`
+${tides.length
+    ? tides.map(t=>`
         <div class="high-tide-value">
-            <span class="value-icon">📏</span>
-            <span>${esc(highLabel(t))}</span>
+            <span class="value-icon">🌐</span>
+            <span>
+                ${t.type==='high'?'High':'Low'} :
+                ${tideTime(t.time)} |
+                ${fmt(t.height_m_cd,' m')}
+            </span>
         </div>
       `).join('')
-    : 'Unavailable'
+    : 'N/A'
 }
-
 </div>
 
 <div class="metric">
