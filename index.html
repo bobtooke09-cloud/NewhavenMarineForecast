@@ -645,7 +645,7 @@ function render() {
             dangerous?'dangerous':state;
 
         const statusHTML=dangerous
-            ? '<span class="danger-warning">🔴 DANGEROUS</span>'
+            ? '<span class="danger-warning">🔴 WARNING</span>'
             : `${state==='green'?'🟢':
                  state==='amber'?'🟠':
                  state==='red'?'🔴':'⚪'} ${status}`;
