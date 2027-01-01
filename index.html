@@ -741,17 +741,15 @@ Tide Levels (CDL)
 
 ${tides.length
     ? tides.map(t=>`
-        <div class="high-tide-value">
-            <span class="value-icon">🌐</span>
-            <span>
-                ${t.type==='high'?'High':'Low'} :
-                ${tideTime(t.time)} |
-                ${fmt(t.height_m_cd,' m')}
-            </span>
+        <div class="tide-line">
+            ${t.type==='high'?'High':'Low'}:
+            ${tideTime(t.time)} |
+            ${fmt(t.height_m_cd,'m')}
         </div>
       `).join('')
     : 'N/A'
 }
+
 </div>
 
 <div class="metric">
