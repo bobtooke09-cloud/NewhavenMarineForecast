@@ -828,19 +828,6 @@ ${esc(rainLabel(d.rain_chance_percent))}
 
 </div>
 
-<div class="tides">
-
-<strong>Tides (Chart Datum)</strong><br>
-
-${tides.length
-    ? tides.map(t=>
-        esc(tideLabel(t))
-      ).join('<br>')
-    : 'Unavailable'
-}
-
-</div>
-
 <!-- DAYLIGHT TIMES PANEL -->
 
 <div class="metric">
