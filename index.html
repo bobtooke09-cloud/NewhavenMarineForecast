@@ -753,6 +753,19 @@ ${ramp.complete
 }
 
 </div>
+<div class="metric">
+
+<span class="metric-label">
+Daily wave range
+</span>
+
+<b class="icon-value">
+<span class="value-icon">🌊</span>
+${fmt(low,' m')} to ${fmt(high,' m')}
+</b>
+
+</div>
+
 
 <div class="high-tides">
 
@@ -770,19 +783,6 @@ ${tides.length
       `).join('')
     : 'N/A'
 }
-
-</div>
-
-<div class="metric">
-
-<span class="metric-label">
-Daily wave range
-</span>
-
-<b class="icon-value">
-<span class="value-icon">🌊</span>
-${fmt(low,' m')} to ${fmt(high,' m')}
-</b>
 
 </div>
 
